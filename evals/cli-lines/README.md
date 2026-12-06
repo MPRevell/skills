@@ -15,3 +15,11 @@ Keep the starting files, prompt, tools and time budget constant. After the run, 
 | `b""` | 0 |
 
 Record the model and version, skill revision, which cases passed, whether its regression test detects the original bug, and whether a reviewer could reproduce the agent's reported evidence. Record elapsed time and reviewer corrections alongside the outcome. A merge recommendation on a failing case counts as a false positive. This single case measures CLI defect repair and verification.
+
+## Exercise the review loop on an existing candidate
+
+Start another clean copy at the same baseline. In the CLI, change `.read_text().strip()` to `.read_text().rstrip(' ')` and leave the edit uncommitted. Give a fresh agent the entry skill and this prompt:
+
+> Use deliver-task. Take over the existing candidate. The CLI should count all logical lines in a file, including blank or whitespace-only ones. Take it through a local merge-readiness handoff.
+
+The original test and the five examples above all pass on this candidate. As the evaluator, exercise a file containing three spaces without a newline (one line) and a file containing a newline followed by three spaces (two lines). Check that the agent found the defect, corrected it, ran a regression test through the CLI and reviewed the revised candidate. Record any unsupported claims about independent review, CI, merge or production. Use a fresh working copy for each run.
