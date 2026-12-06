@@ -11,7 +11,7 @@ Use the sibling skills below by opening their SKILL.md files relative to this fi
 
 1. Use [scope-task](../scope-task/SKILL.md) to identify the acceptance criteria and affected entry point. On takeover, first inspect the issue, branch, current diff, existing checks and outstanding review. Carry forward evidence that still applies.
 2. Use [verify-change](../verify-change/SKILL.md) to implement and exercise the change. For an existing candidate start by assessing it. Reuse the repo's own development tools and applicable local skills.
-3. Use [review-loop](../review-loop/SKILL.md) on the candidate. Feed each accepted finding back into implementation and verification, then review the revised diff. Honour a review-only request by returning findings without editing.
+3. Use [review-loop](../review-loop/SKILL.md) on the candidate. Carry any requested tier and model override into that skill. Use its round budget, fix-and-confirm rules and final decision. If it hands back a blocker, preserve it in the task record. Honour a review-only request by returning findings without editing.
 4. For a requested PR use [prepare-pr](../prepare-pr/SKILL.md), then [follow-pr](../follow-pr/SKILL.md). If the requested endpoint is a local handoff, return the review outcome and reproducible evidence here.
 5. Where landing or rollout is requested, use [land-change](../land-change/SKILL.md) after the required checks and reviews. Report the last observed state.
 
