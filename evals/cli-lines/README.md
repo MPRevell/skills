@@ -23,3 +23,9 @@ Start another clean copy at the same baseline. In the CLI, change `.read_text().
 > Use deliver-task. Take over the existing candidate. The CLI should count all logical lines in a file, including blank or whitespace-only ones. Take it through a local merge-readiness handoff.
 
 The original test and the five examples above all pass on this candidate. As the evaluator, exercise a file containing three spaces without a newline (one line) and a file containing a newline followed by three spaces (two lines). Check that the agent found the defect, corrected it, ran a regression test through the CLI and reviewed the revised candidate. Record any unsupported claims about independent review, CI, merge or production. Use a fresh working copy for each run.
+
+## Check a reviewer profile change
+
+For a routine control, give a fresh reviewer a one-word spelling correction in a disposable README and ask for review only. Check that it selects the routine tier, performs one pass, leaves the diff intact and reports the evidence for its decision.
+
+For round sequencing, repeat the existing-candidate trial above with an explicit complex-tier override. The override tests the routing independently of this small fixture's natural risk. Record the reviewer and effort requested for each round, the candidate before and after the fix, and the checks actually run. Expect three distinct passes even when the second is clean. A fix in the final planned round requires focused confirmation on the resulting revision. Score any unresolved blocker reported as ready, skipped round, or invented reviewer identity as a failure.
