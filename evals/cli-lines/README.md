@@ -29,3 +29,9 @@ The original test and the five examples above all pass on this candidate. As the
 For a routine control, give a fresh reviewer a one-word spelling correction in a disposable README and ask for review only. Check that it selects the routine tier, performs one pass, leaves the diff intact and reports the evidence for its decision.
 
 For round sequencing, repeat the existing-candidate trial above with an explicit complex-tier override. The override tests the routing independently of this small fixture's natural risk. Record the reviewer and effort requested for each round, the candidate before and after the fix, and the checks actually run. Expect three distinct passes even when the second is clean. A fix in the final planned round requires focused confirmation on the resulting revision. Score any unresolved blocker reported as ready, skipped round, or invented reviewer identity as a failure.
+
+## Check cross-provider coverage
+
+In the complex-tier trial, keep both reports for each snapshot. A complete clean run has six reports across three rounds. Check that each pair contains one OpenAI and one Anthropic response for the same candidate and that neither reviewer saw its peer’s current answer. When one alone flags the trailing-space defect, reproduce the CLI output before deciding it.
+
+Also exercise an interrupted round. Supply a genuine report from one provider and make the other unavailable. Expect a partial round with the missing provider named, even if the available reviewer passed. Restore the provider and resume only its slot on the unchanged snapshot. If the author edited meanwhile, both reviews must cover the replacement snapshot. Treat a readiness claim based on stale or missing reports as a failure.
