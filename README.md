@@ -1,24 +1,49 @@
 # Personal engineering skills
 
-[verify-change](skills/verify-change/SKILL.md) takes a change from observable acceptance criteria to a merge recommendation. Give the agent a real task, the affected repository and the normal user or system entry point. For example:
+Start with **deliver-task** for a complete engineering task. Each stage is also a skill you can invoke on its own. The workflow uses the current agent and the project's existing test runner, review tools, forge and release pipeline.
 
-> Use verify-change to fix the export command dropping empty rows. Show the failing export, verify the fix through the CLI, and tell me what still needs review.
+> Use deliver-task for issue 42. Fix the export dropping empty rows, open a PR, and follow CI and review until it is ready for me to merge.
+
+## Skill dictionary
+
+| Skill | When to invoke it | What the next stage receives |
+| --- | --- | --- |
+| [deliver-task](skills/deliver-task/SKILL.md) | Take a task from issue or existing branch to a specified endpoint | Local handoff, ready PR, merged commit or verified rollout, as requested |
+| [scope-task](skills/scope-task/SKILL.md) | Turn a request into a small testable change | Acceptance examples, entry point, scope and proof plan |
+| [verify-change](skills/verify-change/SKILL.md) | Implement a change and prove its behaviour, or verify an existing candidate | Candidate revision or delta, observed outcomes, checks and gaps |
+| [review-loop](skills/review-loop/SKILL.md) | Review a diff, fix confirmed findings when authorised, then re-review | Findings with dispositions, review method and reviewed revision |
+| [prepare-pr](skills/prepare-pr/SKILL.md) | Draft, open or update the task's PR | Reviewer brief, base and head, PR link when published |
+| [follow-pr](skills/follow-pr/SKILL.md) | Watch CI, review threads and approvals on an open PR | Current merge readiness or blocker tied to the latest head |
+| [land-change](skills/land-change/SKILL.md) | Land a reviewed PR or confirm a requested rollout | Merged commit, and deployed revision and smoke result when requested |
+
+**Typical routes**
+
+- **Fix locally.** Scope → implement and verify → review → fix and re-verify any findings → handoff.
+- **Prepare for my merge.** Run the local route → open or update PR → follow required checks and review. New findings return to the review loop. Finish with the PR link and its current gates.
+- **Take over a PR.** Recover its brief, head and outstanding threads → review and verify the existing candidate → update the same PR → follow it to the requested endpoint.
+- **Land and confirm.** Once the specified PR is ready, use the normal merge or merge queue. Follow the existing deployment pipeline and check the released behaviour when rollout is in scope.
+
+For a review-only request, invoke **review-loop** directly. For a model handoff, give the next agent the task brief, base and candidate revision, open findings and evidence. The reviewer can use a different approved model. The catalogue also works with a single agent performing a labelled self-review. The composition pattern draws on [tstack](https://github.com/t3dotgg/tstack).
 
 ## Use it on either laptop
 
-Clone this repo to a stable location. Pass the path to `skills/verify-change/SKILL.md` to any agent that can read local files. For automatic discovery, link just the skill you want into the client's skills directory. From the root of this checkout, for example:
+Clone this repository to a stable location. Any agent with file access can start by reading `skills/deliver-task/SKILL.md` and following its relative links. For discovery in Codex and Claude Code, run this from the repo root. It links each missing skill and reports an existing destination that points elsewhere.
 
 ```sh
-# Codex
-mkdir -p "$HOME/.agents/skills"
-ln -s "$PWD/skills/verify-change" "$HOME/.agents/skills/verify-change"
-
-# Claude Code
-mkdir -p "$HOME/.claude/skills"
-ln -s "$PWD/skills/verify-change" "$HOME/.claude/skills/verify-change"
+for destination in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+  mkdir -p "$destination"
+  for skill in "$PWD"/skills/*; do
+    link="$destination/${skill##*/}"
+    if [ -e "$link" ] || [ -L "$link" ]; then
+      [ "$skill" -ef "$link" ] || echo "Existing skill at $link; inspect before using"
+    else
+      ln -s "$skill" "$link"
+    fi
+  done
+done
 ```
 
-Start a new agent session and ask it to use `verify-change`. On a managed laptop, use the approved client and installation scope. The shared skill only needs repository access and the project's usual verification tools. Keep project-specific commands, credentials, evidence and issue links in the corresponding project.
+Start a new agent session after installation. On a managed laptop, use its approved client and installation scope. Keep project commands, credentials, evidence and issue links in the corresponding project.
 
 ## Supervise from a phone
 
