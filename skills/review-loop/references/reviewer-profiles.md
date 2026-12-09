@@ -1,16 +1,15 @@
 # Reviewer profiles
 
-For routine and standard reviews, choose the column for the host. For complex reviews, use both columns in every round, regardless of which host coordinates the task. These are library defaults. An explicit task override takes precedence over a project's review profile, which takes precedence over this table, within the host's allowed models. An override can select different models or efforts within either provider. The complex tier requires both providers even when one model is overridden. Keep project-specific selections in existing project instructions.
+For standard reviews, choose the column for the host. For complex reviews, use both columns in parallel, regardless of which host coordinates the task. Stop as soon as a pass has no blocking findings; run a confirmation pass only after fixing blockers. These are library defaults. An explicit task override takes precedence over a project's review profile, which takes precedence over this table, within the host's allowed models. An override can select different models or efforts within either provider. The complex tier requires both providers even when one model is overridden. Keep project-specific selections in existing project instructions.
 
-| Tier | Codex reviewer and reasoning effort | Claude Code reviewer and effort | Planned rounds |
+| Tier | Codex reviewer and reasoning effort | Claude Code reviewer and effort | Round budget |
 | --- | --- | --- | --- |
-| Routine | `gpt-6.2-sol` medium | `sonnet` medium | 1 |
-| Standard | `gpt-6.2-sol` high | `sonnet` high | 2 |
-| Complex | `gpt-6.2-astra` xhigh | `opus` high | 3 paired rounds |
+| Standard | `gpt-6.2-sol` high | `sonnet` high | 1 pass (+1 confirmation if blockers fixed) |
+| Complex | `gpt-6.2-astra` xhigh | `opus` high | 1 paired pass (+1 paired confirmation if blockers fixed) |
 
 Select the named reviewer and effort explicitly with the host's model and effort controls on each dispatch. Claude Code's Sonnet and Opus aliases follow the installed host's mapping. Pin the resolved model ID in a project override for repeatable comparisons. When the runtime reports only the requested alias or effort, label it requested. An unreported setting is unknown.
 
-For another host use its configured reviewer and supported reasoning settings. For routine and standard reviews, an authorised fallback or labelled self-review can keep the review moving. For complex reviews, any model substitution must retain its provider, and each slot needs an actual review response. Report the substitution. If an explicit reviewer or independent approval is required and unavailable, keep that requirement outstanding. Use a second provider only where the task data may be sent to it.
+For another host use its configured reviewer and supported reasoning settings. For standard reviews, an authorised fallback or labelled self-review can keep the review moving. For complex reviews, any model substitution must retain its provider, and each slot needs an actual review response. Report the substitution. If an explicit reviewer or independent approval is required and unavailable, keep that requirement outstanding. Use a second provider only where the task data may be sent to it.
 
 ## Dispatch from either laptop
 
